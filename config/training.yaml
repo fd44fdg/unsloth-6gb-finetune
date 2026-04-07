@@ -1,0 +1,43 @@
+# Training Configuration
+# Copy this file and adjust as needed
+
+model_name: "unsloth/Qwen2.5-7B"  # or your local model path
+max_seq_length: 2048
+load_in_4bit: true
+bnb_4bit_quant_type: "nf4"
+bnb_4bit_compute_dtype: "bfloat16"
+
+# LoRA configuration
+r: 16
+lora_alpha: 32
+lora_dropout: 0.1
+target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+bias: "none"
+
+# Training arguments
+optim: "paged_adamw_8bit"
+learning_rate: 2e-4
+num_train_epochs: 3
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+fp16: true  # Use True for RTX 20xx/30xx, False for A100/H100
+
+# Logging & saving
+output_dir: "./outputs"
+logging_steps: 10
+save_steps: 500
+eval_steps: 100
+save_total_limit: 3
+
+# Dataset
+dataset_name: null  # Set to your dataset path or HuggingFace name
+train_file: "./data/train.json"
+val_file: "./data/val.json"

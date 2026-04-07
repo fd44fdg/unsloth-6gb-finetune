@@ -1,0 +1,17 @@
+[
+  {
+    "instruction": "解释一下什么是机器学习",
+    "input": "",
+    "output": "机器学习是人工智能的一个分支，它使计算机能够在没有明确编程的情况下从数据中学习。通过算法分析数据、识别模式并做出预测或决策。"
+  },
+  {
+    "instruction": "用 Python 写一个快速排序函数",
+    "input": "",
+    "output": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# 示例\narr = [3,6,8,10,1,2,1]\nprint(quicksort(arr))  # 输出: [1, 1, 2, 3, 6, 8, 10]\n```"
+  },
+  {
+    "instruction": "解释 LoRA 的工作原理及其在微调中的优势",
+    "input": "",
+    "output": "LoRA (Low-Rank Adaptation) 是一种高效的微调方法，它通过冻结预训练模型的权重，并在其旁添加低秩矩阵来适应新任务。\n\n**工作原理：**\n- 假设权重更新矩阵 ΔW 的低秩近似：ΔW = BA，其中 B∈R^(d×r), A∈R^(r×k)，r 远小于 d,k\n- 只训练 B 和 A 两个小矩阵，原始大矩阵 W 保持不变\n- 推理时通过 W' = W + BA 合并权重\n\n**优势：**\n1. 可训练参数量极少 (通常 <1%)\n2. 显存占用低，适合小显存设备\n3. 训练速度快\n4. 适配器可组合，一个基础模型多任务切换\n5. Adapter 文件小 (几十 MB)，易于分享"
+  }
+]

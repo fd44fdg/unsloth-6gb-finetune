@@ -1,0 +1,11 @@
+unsloth>=0.8.0
+transformers>=4.40.0
+peft>=0.8.0
+bitsandbytes>=0.41.0
+accelerate>=0.27.0
+datasets>=2.16.0
+torch>=2.0.0
+sentencepiece
+protobuf
+hf-xet
+xformers; platform_system != "Windows"  # optional, for speed
